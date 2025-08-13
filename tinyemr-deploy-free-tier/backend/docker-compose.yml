@@ -1,0 +1,29 @@
+services:
+  api:
+    build: .
+    environment:
+      - DATABASE_URL=${DATABASE_URL:-sqlite:///./tinyemr.db}
+      - CORS_ORIGINS=${CORS_ORIGINS:-http://localhost:5173,http://127.0.0.1:5173}
+      - APP_PORT=8000
+      - JWT_SECRET=${JWT_SECRET:-please_change_me_very_secret}
+      - JWT_EXPIRE_MINUTES=${JWT_EXPIRE_MINUTES:-120}
+      - ADMIN_EMAIL=${ADMIN_EMAIL:-tpereyra@gmail.com}
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD:-ChangeMe!123}
+      - ADMIN_NAME=${ADMIN_NAME:-Admin}
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./.data:/app/.data
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: tinyemr
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+volumes:
+  pgdata:
